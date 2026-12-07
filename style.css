@@ -161,3 +161,18 @@ body {
     padding: 30px 20px 22px;
   }
 }
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+.login-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+.login-card {
+  flex-shrink: 0;
+  }
