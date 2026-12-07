@@ -7,6 +7,10 @@
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
   font-family: 'Vazirmatn', Tahoma, sans-serif;
   background: #F4F6F8;
@@ -17,10 +21,11 @@ body {
 
 .login-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: clamp(16px, 4vh, 32px) 20px;
   background:
     radial-gradient(circle at top right, rgba(84,133,107,0.12), transparent 35%),
     #F4F6F8;
@@ -31,13 +36,14 @@ body {
   max-width: 430px;
   background: #FFFFFF;
   border-radius: 22px;
-  padding: 36px 28px 24px;
+  padding: clamp(24px, 5vh, 36px) 28px 24px;
   box-shadow: 0 12px 40px rgba(36,54,75,0.07);
+  flex-shrink: 0;
 }
 
 .brand {
   text-align: center;
-  margin-bottom: 36px;
+  margin-bottom: clamp(22px, 4vh, 36px);
 }
 
 .logo {
@@ -158,21 +164,44 @@ body {
 
 @media (max-width: 380px) {
   .login-card {
-    padding: 30px 20px 22px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .login-heading {
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
   }
 }
-html,
-body {
-  height: 100%;
-  overflow-x: hidden;
-}
 
-.login-page {
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow: hidden;
-}
-
-.login-card {
-  flex-shrink: 0;
+@media (max-height: 650px) {
+  .login-page {
+    align-items: flex-start;
+    padding-top: 16px;
+    padding-bottom: 16px;
   }
+
+  .brand {
+    margin-bottom: 20px;
+  }
+
+  .logo {
+    width: 54px;
+    height: 54px;
+    font-size: 28px;
+    border-radius: 16px;
+  }
+}
+
+@media (min-width: 600px) {
+  .login-page {
+    padding: 32px;
+  }
+
+  .login-card {
+    padding: 40px 36px 28px;
+  }
+}
